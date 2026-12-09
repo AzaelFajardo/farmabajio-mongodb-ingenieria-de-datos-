@@ -1,0 +1,17 @@
+[
+  {
+    folio: 'REC-000925',
+    paciente: { nombre: 'Sofia Hernandez Ramirez' },
+    sucursal: 'Zacatecas'
+  },
+  {
+    folio: 'REC-001275',
+    paciente: { nombre: 'Sofia Hernandez Ramirez' },
+    sucursal: 'Zacatecas'
+  },
+  {
+    folio: 'REC-001766',
+    paciente: { nombre: 'Sofia Hernandez Ramirez' },
+    sucursal: 'Zacatecas'
+  }
+]

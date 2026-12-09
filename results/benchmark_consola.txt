@@ -1,0 +1,8 @@
+Indice anterior eliminado para medir el antes
+Documentos en recetas: 10000
+Nombres usados en la prueba: Sofia Hernandez Ramirez Laura Lopez Torres Sofia Garcia Torres Lucia Gonzalez Hernandez Laura Hernandez Lopez
+Consultas cronometradas: 1000
+Indice idx_paciente_nombre creado
+Antes  etapas=COLLSCAN docs=10000 keys=0 ms_total=4097.76
+Despues etapas=FETCH - IXSCAN docs=14 keys=14 ms_total=819.36
+Resumen guardado en results\benchmark_resumen.json

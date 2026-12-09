@@ -1,0 +1,25 @@
+{
+  "documentos": 10000,
+  "consultas_cronometradas": 1000,
+  "antes": {
+    "etapas": [
+      "COLLSCAN"
+    ],
+    "nReturned": 14,
+    "docsExamined": 10000,
+    "keysExamined": 0,
+    "ms_total": 4097.76,
+    "ms_promedio": 4.0978
+  },
+  "despues": {
+    "etapas": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "nReturned": 14,
+    "docsExamined": 14,
+    "keysExamined": 14,
+    "ms_total": 819.36,
+    "ms_promedio": 0.8194
+  }
+}

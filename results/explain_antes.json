@@ -1,0 +1,79 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "farmabajio.recetas",
+    "indexFilterSet": false,
+    "parsedQuery": {
+      "paciente.nombre": {
+        "$eq": "Sofia Hernandez Ramirez"
+      }
+    },
+    "queryHash": "EA31933B",
+    "planCacheKey": "EA31933B",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "winningPlan": {
+      "stage": "COLLSCAN",
+      "filter": {
+        "paciente.nombre": {
+          "$eq": "Sofia Hernandez Ramirez"
+        }
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 14,
+    "executionTimeMillis": 3,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 10000,
+    "executionStages": {
+      "stage": "COLLSCAN",
+      "filter": {
+        "paciente.nombre": {
+          "$eq": "Sofia Hernandez Ramirez"
+        }
+      },
+      "nReturned": 14,
+      "executionTimeMillisEstimate": 0,
+      "works": 10001,
+      "advanced": 14,
+      "needTime": 9986,
+      "needYield": 0,
+      "saveState": 10,
+      "restoreState": 10,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 10000
+    }
+  },
+  "command": {
+    "find": "recetas",
+    "filter": {
+      "paciente.nombre": "Sofia Hernandez Ramirez"
+    },
+    "$db": "farmabajio"
+  },
+  "serverInfo": {
+    "host": "0817f0aad364",
+    "port": 27017,
+    "version": "7.0.50",
+    "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "ok": 1.0
+}
