@@ -1,0 +1,18 @@
+# Entorno local
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos generados y volumenes
+data/
+*.bson
+*.gz
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
