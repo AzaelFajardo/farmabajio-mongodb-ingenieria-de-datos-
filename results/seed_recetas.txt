@@ -1,0 +1,41 @@
+Coleccion limpiada
+Insertados 1000/10000
+Insertados 2000/10000
+Insertados 3000/10000
+Insertados 4000/10000
+Insertados 5000/10000
+Insertados 6000/10000
+Insertados 7000/10000
+Insertados 8000/10000
+Insertados 9000/10000
+Insertados 10000/10000
+Total en recetas: 10000
+Ejemplo de receta
+{
+  "folio": "REC-000001",
+  "paciente": {
+    "nombre": "Pedro Lopez Garcia",
+    "edad": 12,
+    "sexo": "M"
+  },
+  "medico": {
+    "nombre": "Dr. Perez",
+    "cedula": "CED-1005"
+  },
+  "fecha": "2025-05-16 08:07:36",
+  "sucursal": "Aguascalientes",
+  "medicamentos": [
+    {
+      "nombre": "Ibuprofeno",
+      "dosis": "400 mg",
+      "cantidad": 1,
+      "indicaciones": "con alimentos"
+    },
+    {
+      "nombre": "Ceftriaxona",
+      "dosis": "1 g",
+      "cantidad": 1,
+      "indicaciones": "cada 24 horas"
+    }
+  ]
+}

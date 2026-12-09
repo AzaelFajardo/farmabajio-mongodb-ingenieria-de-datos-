@@ -1,0 +1,15 @@
+[RECHAZO] receta sin paciente
+  codigo: 121
+  detalle: Document failed validation
+
+[RECHAZO] receta sin medicamentos
+  codigo: 121
+  detalle: Document failed validation
+
+[RECHAZO] receta con arreglo de medicamentos vacio
+  codigo: 121
+  detalle: Document failed validation
+
+[ACEPTO] receta completa
+  folio: REC-DEMO-0001
+
