@@ -1,0 +1,38 @@
+Documentos insertados en el primario 5
+[
+  {
+    folio: 'REC-RS-0001',
+    paciente: {
+      nombre: 'Maria Garcia Lopez'
+    },
+    sucursal: 'Aguascalientes'
+  },
+  {
+    folio: 'REC-RS-0002',
+    paciente: {
+      nombre: 'Jose Lopez Martinez'
+    },
+    sucursal: 'Zacatecas'
+  },
+  {
+    folio: 'REC-RS-0003',
+    paciente: {
+      nombre: 'Ana Martinez Perez'
+    },
+    sucursal: 'Jalisco'
+  },
+  {
+    folio: 'REC-RS-0004',
+    paciente: {
+      nombre: 'Luis Hernandez Torres'
+    },
+    sucursal: 'Aguascalientes'
+  },
+  {
+    folio: 'REC-RS-0005',
+    paciente: {
+      nombre: 'Sofia Perez Ramirez'
+    },
+    sucursal: 'Zacatecas'
+  }
+]

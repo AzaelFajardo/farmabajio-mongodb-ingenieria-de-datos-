@@ -7,7 +7,7 @@ El proyecto implementa modelado de datos en MongoDB replicacion y sharding con D
 
 ## Estado del proyecto
 
-Fases 0 a 2 implementadas
+Fases 0 a 3 implementadas
 
 ## Requisitos
 
@@ -61,6 +61,27 @@ Para apagar el laboratorio
 
 ```powershell
 docker compose -f docker/standalone/docker-compose.yml down
+```
+
+### Seccion III Replica set
+
+Los puertos locales 27117 27118 y 27119 se usan para no chocar con el 27017 de otro proyecto
+
+```powershell
+docker compose -f docker/replica-set/docker-compose.yml up -d
+docker exec fb-rs1 mongosh --quiet --file /scripts/03_rs_init.js
+docker exec fb-rs1 mongosh --quiet --file /scripts/03_rs_datos.js
+docker exec fb-rs2 mongosh --quiet --file /scripts/03_rs_read_secondary.js
+powershell -ExecutionPolicy Bypass -File scripts/03_replica_demo.ps1
+```
+
+El failover detiene el primario y lo vuelve a encender
+Los resultados quedan en `results/failover.txt`
+
+Para apagar el laboratorio
+
+```powershell
+docker compose -f docker/replica-set/docker-compose.yml down
 ```
 
 ## Documentacion

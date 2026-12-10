@@ -1,0 +1,53 @@
+services:
+  rs1:
+    image: mongo:7
+    container_name: fb-rs1
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27117:27017"
+    volumes:
+      - rs1_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rs2:
+    image: mongo:7
+    container_name: fb-rs2
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27118:27017"
+    volumes:
+      - rs2_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rs3:
+    image: mongo:7
+    container_name: fb-rs3
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27119:27017"
+    volumes:
+      - rs3_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  rs1_data:
+  rs2_data:
+  rs3_data:

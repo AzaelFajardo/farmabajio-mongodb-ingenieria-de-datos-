@@ -1,0 +1,22 @@
+Iniciando replica set rs0
+{
+  ok: 1
+}
+Miembros del replica set
+[
+  {
+    name: 'fb-rs1:27017',
+    state: 'PRIMARY',
+    health: 1
+  },
+  {
+    name: 'fb-rs2:27017',
+    state: 'SECONDARY',
+    health: 1
+  },
+  {
+    name: 'fb-rs3:27017',
+    state: 'SECONDARY',
+    health: 1
+  }
+]
