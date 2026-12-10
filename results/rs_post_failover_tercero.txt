@@ -1,0 +1,9 @@
+Total en el tercer nodo 6
+[
+  {
+    folio: 'REC-RS-0006',
+    paciente: {
+      nombre: 'Laura Garcia Perez'
+    }
+  }
+]
