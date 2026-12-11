@@ -1,0 +1,26 @@
+Shards
+[
+  {
+    _id: 'shard1',
+    host: 'shard1/fb-shard1:27018'
+  },
+  {
+    _id: 'shard2',
+    host: 'shard2/fb-shard2:27018'
+  }
+]
+Shard key de ventas
+{
+  folio: 'hashed'
+}
+Chunks por shard
+[
+  {
+    _id: 'shard1',
+    nChunks: 3
+  },
+  {
+    _id: 'shard2',
+    nChunks: 2
+  }
+]
