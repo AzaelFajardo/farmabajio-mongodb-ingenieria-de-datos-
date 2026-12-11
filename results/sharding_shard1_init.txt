@@ -1,0 +1,12 @@
+Iniciando shard1
+{
+  ok: 1
+}
+Estado del shard1
+[
+  {
+    name: 'fb-shard1:27018',
+    state: 'PRIMARY',
+    health: 1
+  }
+]

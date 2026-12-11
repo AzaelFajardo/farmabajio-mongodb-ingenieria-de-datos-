@@ -1,0 +1,12 @@
+Iniciando config server cfg
+{
+  ok: 1
+}
+Estado del config server
+[
+  {
+    name: 'fb-cfg:27019',
+    state: 'PRIMARY',
+    health: 1
+  }
+]

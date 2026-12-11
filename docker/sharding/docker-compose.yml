@@ -1,0 +1,75 @@
+services:
+  cfg:
+    image: mongo:7
+    container_name: fb-cfg
+    restart: unless-stopped
+    command: ["mongod", "--configsvr", "--replSet", "cfg", "--bind_ip_all", "--port", "27019"]
+    ports:
+      - "27219:27019"
+    volumes:
+      - cfg_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--port", "27019", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  shard1:
+    image: mongo:7
+    container_name: fb-shard1
+    restart: unless-stopped
+    command: ["mongod", "--shardsvr", "--replSet", "shard1", "--bind_ip_all", "--port", "27018"]
+    ports:
+      - "27221:27018"
+    volumes:
+      - shard1_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--port", "27018", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  shard2:
+    image: mongo:7
+    container_name: fb-shard2
+    restart: unless-stopped
+    command: ["mongod", "--shardsvr", "--replSet", "shard2", "--bind_ip_all", "--port", "27018"]
+    ports:
+      - "27222:27018"
+    volumes:
+      - shard2_data:/data/db
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--port", "27018", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mongos:
+    image: mongo:7
+    container_name: fb-mongos
+    restart: unless-stopped
+    command: ["mongos", "--configdb", "cfg/fb-cfg:27019", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27217:27017"
+    depends_on:
+      cfg:
+        condition: service_healthy
+      shard1:
+        condition: service_healthy
+      shard2:
+        condition: service_healthy
+    volumes:
+      - ../../mongosh:/scripts:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--port", "27017", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  cfg_data:
+  shard1_data:
+  shard2_data:

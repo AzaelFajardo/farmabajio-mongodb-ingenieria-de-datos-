@@ -7,7 +7,7 @@ El proyecto implementa modelado de datos en MongoDB replicacion y sharding con D
 
 ## Estado del proyecto
 
-Fases 0 a 3 implementadas
+Fases 0 a 4 implementadas
 
 ## Requisitos
 
@@ -82,6 +82,29 @@ Para apagar el laboratorio
 
 ```powershell
 docker compose -f docker/replica-set/docker-compose.yml down
+```
+
+### Seccion IV Sharding
+
+El cluster se levanta en dos etapas para que el config server y los shards esten listos antes de mongos
+
+```powershell
+docker compose -f docker/sharding/docker-compose.yml up -d cfg shard1 shard2
+docker exec fb-cfg mongosh --quiet --port 27019 --file /scripts/04_cfg_init.js
+docker exec fb-shard1 mongosh --quiet --port 27018 --file /scripts/04_shard1_init.js
+docker exec fb-shard2 mongosh --quiet --port 27018 --file /scripts/04_shard2_init.js
+docker compose -f docker/sharding/docker-compose.yml up -d mongos
+docker exec fb-mongos mongosh --quiet --file /scripts/04_sharding_init.js
+py -3.12 scripts/04_seed_ventas.py --reset --count 50000
+py -3.12 scripts/04_consultas_sharding.py
+```
+
+Los resultados quedan en `results/`
+
+Para apagar el laboratorio
+
+```powershell
+docker compose -f docker/sharding/docker-compose.yml down
 ```
 
 ## Documentacion

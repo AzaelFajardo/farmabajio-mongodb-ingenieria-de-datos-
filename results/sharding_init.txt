@@ -1,0 +1,177 @@
+{
+  shardAdded: 'shard1',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796955436, i: 5 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796955436, i: 5 })
+}
+{
+  shardAdded: 'shard2',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1796955437, i: 9 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1796955436, i: 8 })
+}
+Coleccion ventas shardeada por folio hashed
+Estado del cluster
+shardingVersion
+{
+  _id: 1,
+  clusterId: ObjectId('6b1b5d1c6e30245a0b33924f')
+}
+---
+shards
+[
+  {
+    _id: 'shard1',
+    host: 'shard1/fb-shard1:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796955436, i: 2 })
+  },
+  {
+    _id: 'shard2',
+    host: 'shard2/fb-shard2:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1796955436, i: 6 })
+  }
+]
+---
+active mongoses
+[
+  {
+    '7.0.50': 1
+  }
+]
+---
+autosplit
+{
+  'Currently enabled': 'yes'
+}
+---
+balancer
+{
+  'Currently enabled': 'yes',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Currently running': 'no',
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+---
+shardedDataDistribution
+[
+  {
+    ns: 'farmabajio.ventas',
+    shards: [
+      {
+        shardName: 'shard1',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      },
+      {
+        shardName: 'shard2',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 0,
+        ownedSizeBytes: 0,
+        orphanedSizeBytes: 0
+      }
+    ]
+  }
+]
+---
+databases
+[
+  {
+    database: {
+      _id: 'config',
+      primary: 'config',
+      partitioned: true
+    },
+    collections: {}
+  },
+  {
+    database: {
+      _id: 'farmabajio',
+      primary: 'shard2',
+      partitioned: false,
+      version: {
+        uuid: UUID('f350d13e-5a10-489b-82d4-858ee58fdb5b'),
+        timestamp: Timestamp({ t: 1796955437, i: 9 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'farmabajio.ventas': {
+        shardKey: {
+          folio: 'hashed'
+        },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [
+          {
+            shard: 'shard1',
+            nChunks: 2
+          },
+          {
+            shard: 'shard2',
+            nChunks: 2
+          }
+        ],
+        chunks: [
+          {
+            min: {
+              folio: MinKey()
+            },
+            max: {
+              folio: Long('-4611686018427387902')
+            },
+            'on shard': 'shard2',
+            'last modified': Timestamp({ t: 1, i: 0 })
+          },
+          {
+            min: {
+              folio: Long('-4611686018427387902')
+            },
+            max: {
+              folio: Long('0')
+            },
+            'on shard': 'shard2',
+            'last modified': Timestamp({ t: 1, i: 1 })
+          },
+          {
+            min: {
+              folio: Long('0')
+            },
+            max: {
+              folio: Long('4611686018427387902')
+            },
+            'on shard': 'shard1',
+            'last modified': Timestamp({ t: 1, i: 2 })
+          },
+          {
+            min: {
+              folio: Long('4611686018427387902')
+            },
+            max: {
+              folio: MaxKey()
+            },
+            'on shard': 'shard1',
+            'last modified': Timestamp({ t: 1, i: 3 })
+          }
+        ],
+        tags: []
+      }
+    }
+  }
+]
