@@ -1,0 +1,251 @@
+{
+  "queryPlanner": {
+    "mongosPlannerVersion": 1,
+    "winningPlan": {
+      "stage": "SHARD_MERGE",
+      "shards": [
+        {
+          "shardName": "shard1",
+          "connectionString": "shard1/fb-shard1:27018",
+          "serverInfo": {
+            "host": "6bedab2b99a9",
+            "port": 27018,
+            "version": "7.0.50",
+            "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77"
+          },
+          "namespace": "farmabajio.ventas",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "sucursal": {
+              "$eq": "Aguascalientes"
+            }
+          },
+          "queryHash": "41D1C6B6",
+          "planCacheKey": "41D1C6B6",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "SHARDING_FILTER",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sucursal": {
+                  "$eq": "Aguascalientes"
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        {
+          "shardName": "shard2",
+          "connectionString": "shard2/fb-shard2:27018",
+          "serverInfo": {
+            "host": "2058c39670d3",
+            "port": 27018,
+            "version": "7.0.50",
+            "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77"
+          },
+          "namespace": "farmabajio.ventas",
+          "indexFilterSet": false,
+          "parsedQuery": {
+            "sucursal": {
+              "$eq": "Aguascalientes"
+            }
+          },
+          "queryHash": "41D1C6B6",
+          "planCacheKey": "41D1C6B6",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "winningPlan": {
+            "stage": "SHARDING_FILTER",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sucursal": {
+                  "$eq": "Aguascalientes"
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        }
+      ]
+    }
+  },
+  "executionStats": {
+    "nReturned": 16786,
+    "executionTimeMillis": 14,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 50000,
+    "executionStages": {
+      "stage": "SHARD_MERGE",
+      "nReturned": 16786,
+      "executionTimeMillis": 14,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 50000,
+      "totalChildMillis": 26,
+      "shards": [
+        {
+          "shardName": "shard1",
+          "executionSuccess": true,
+          "nReturned": 8540,
+          "executionTimeMillis": 13,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 25349,
+          "executionStages": {
+            "stage": "SHARDING_FILTER",
+            "nReturned": 8540,
+            "executionTimeMillisEstimate": 2,
+            "works": 25350,
+            "advanced": 8540,
+            "needTime": 16809,
+            "needYield": 0,
+            "saveState": 25,
+            "restoreState": 25,
+            "isEOF": 1,
+            "chunkSkips": 0,
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sucursal": {
+                  "$eq": "Aguascalientes"
+                }
+              },
+              "nReturned": 8540,
+              "executionTimeMillisEstimate": 1,
+              "works": 25350,
+              "advanced": 8540,
+              "needTime": 16809,
+              "needYield": 0,
+              "saveState": 25,
+              "restoreState": 25,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 25349
+            }
+          }
+        },
+        {
+          "shardName": "shard2",
+          "executionSuccess": true,
+          "nReturned": 8246,
+          "executionTimeMillis": 13,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 24651,
+          "executionStages": {
+            "stage": "SHARDING_FILTER",
+            "nReturned": 8246,
+            "executionTimeMillisEstimate": 1,
+            "works": 24652,
+            "advanced": 8246,
+            "needTime": 16405,
+            "needYield": 0,
+            "saveState": 24,
+            "restoreState": 24,
+            "isEOF": 1,
+            "chunkSkips": 0,
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "sucursal": {
+                  "$eq": "Aguascalientes"
+                }
+              },
+              "nReturned": 8246,
+              "executionTimeMillisEstimate": 1,
+              "works": 24652,
+              "advanced": 8246,
+              "needTime": 16405,
+              "needYield": 0,
+              "saveState": 24,
+              "restoreState": 24,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 24651
+            }
+          }
+        }
+      ]
+    }
+  },
+  "serverInfo": {
+    "host": "9dad528a9c8a",
+    "port": 27017,
+    "version": "7.0.50",
+    "gitVersion": "1d048c2294aeba3b4fb21b8d1de1ed1735750a77"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "forceClassicEngine"
+  },
+  "command": {
+    "find": "ventas",
+    "filter": {
+      "sucursal": "Aguascalientes"
+    },
+    "lsid": {
+      "id": {
+        "$binary": {
+          "base64": "H3JI+gq1TFisrx2/WoWakQ==",
+          "subType": "04"
+        }
+      }
+    },
+    "$clusterTime": {
+      "clusterTime": {
+        "$timestamp": {
+          "t": 1796955441,
+          "i": 24135
+        }
+      },
+      "signature": {
+        "hash": {
+          "$binary": {
+            "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+            "subType": "00"
+          }
+        },
+        "keyId": 0
+      }
+    },
+    "$db": "farmabajio"
+  },
+  "ok": 1.0,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796955441,
+        "i": 24135
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "subType": "00"
+        }
+      },
+      "keyId": 0
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796955441,
+      "i": 24135
+    }
+  }
+}

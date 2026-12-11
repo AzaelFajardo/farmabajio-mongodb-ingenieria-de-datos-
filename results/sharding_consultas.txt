@@ -1,0 +1,7 @@
+Documentos en ventas: 50000
+Consulta por folio V-000001: 1 shard(s) shard1
+Consulta por sucursal Aguascalientes: 2 shard(s) shard1 shard2
+Distribucion por shard
+  shard1 documentos=25349 tamano=3329307
+  shard2 documentos=24651 tamano=3238100
+Resultados guardados en results

@@ -1,0 +1,34 @@
+Shard shard1 at shard1/fb-shard1:27018
+{
+  data: '3.17MiB',
+  docs: 25349,
+  chunks: 2,
+  'estimated data per chunk': '1.58MiB',
+  'estimated docs per chunk': 12674
+}
+---
+Shard shard2 at shard2/fb-shard2:27018
+{
+  data: '3.08MiB',
+  docs: 24651,
+  chunks: 2,
+  'estimated data per chunk': '1.54MiB',
+  'estimated docs per chunk': 12325
+}
+---
+Totals
+{
+  data: '6.26MiB',
+  docs: 50000,
+  chunks: 4,
+  'Shard shard1': [
+    '50.69 % data',
+    '50.69 % docs in cluster',
+    '131B avg obj size on shard'
+  ],
+  'Shard shard2': [
+    '49.3 % data',
+    '49.3 % docs in cluster',
+    '131B avg obj size on shard'
+  ]
+}

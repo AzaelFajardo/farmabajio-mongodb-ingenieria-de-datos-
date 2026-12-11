@@ -1,0 +1,22 @@
+{
+  "documentos": 50000,
+  "folio_consultado": "V-000001",
+  "sucursal_consultada": "Aguascalientes",
+  "shards_por_folio": [
+    "shard1"
+  ],
+  "shards_por_sucursal": [
+    "shard1",
+    "shard2"
+  ],
+  "distribucion": {
+    "shard2": {
+      "documentos": 24651,
+      "tamano": 3238100
+    },
+    "shard1": {
+      "documentos": 25349,
+      "tamano": 3329307
+    }
+  }
+}

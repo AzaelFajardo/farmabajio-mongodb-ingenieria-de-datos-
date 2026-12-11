@@ -1,0 +1,55 @@
+Insertadas 1000/50000
+Insertadas 2000/50000
+Insertadas 3000/50000
+Insertadas 4000/50000
+Insertadas 5000/50000
+Insertadas 6000/50000
+Insertadas 7000/50000
+Insertadas 8000/50000
+Insertadas 9000/50000
+Insertadas 10000/50000
+Insertadas 11000/50000
+Insertadas 12000/50000
+Insertadas 13000/50000
+Insertadas 14000/50000
+Insertadas 15000/50000
+Insertadas 16000/50000
+Insertadas 17000/50000
+Insertadas 18000/50000
+Insertadas 19000/50000
+Insertadas 20000/50000
+Insertadas 21000/50000
+Insertadas 22000/50000
+Insertadas 23000/50000
+Insertadas 24000/50000
+Insertadas 25000/50000
+Insertadas 26000/50000
+Insertadas 27000/50000
+Insertadas 28000/50000
+Insertadas 29000/50000
+Insertadas 30000/50000
+Insertadas 31000/50000
+Insertadas 32000/50000
+Insertadas 33000/50000
+Insertadas 34000/50000
+Insertadas 35000/50000
+Insertadas 36000/50000
+Insertadas 37000/50000
+Insertadas 38000/50000
+Insertadas 39000/50000
+Insertadas 40000/50000
+Insertadas 41000/50000
+Insertadas 42000/50000
+Insertadas 43000/50000
+Insertadas 44000/50000
+Insertadas 45000/50000
+Insertadas 46000/50000
+Insertadas 47000/50000
+Insertadas 48000/50000
+Insertadas 49000/50000
+Insertadas 50000/50000
+Total en ventas: 50000
+Esperando distribucion entre shards
+Distribucion por shard
+  shard1 25349
+  shard2 24651
